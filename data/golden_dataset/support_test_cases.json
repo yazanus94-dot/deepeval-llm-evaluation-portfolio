@@ -1,0 +1,159 @@
+{
+  "dataset": {
+    "name": "support_rag_synthetic_v1",
+    "description": "Original synthetic customer-support test cases for the fictional support-RAG evaluation portfolio. All content is invented and safe for evaluation purposes.",
+    "version": "1.0.0",
+    "created_by": "support-rag-eval-team",
+    "created_at": "2026-11-28"
+  },
+  "evaluation_targets": [
+    "answer_correctness",
+    "answer_relevancy",
+    "faithfulness",
+    "hallucination",
+    "contextual_precision",
+    "contextual_recall"
+  ],
+  "test_cases": [
+    {
+      "id": "SUP-001",
+      "input": "What is your return policy for unopened items?",
+      "actual_output": "You can return unopened items within 30 days for a full refund.",
+      "expected_output": "Unopened items can be returned within 30 days for a full refund.",
+      "retrieval_context": [
+        "Returns Policy: Customers may return any unopened product within 30 days of delivery for a full refund."
+      ],
+      "expected_evaluation_behavior": "correct"
+    },
+    {
+      "id": "SUP-002",
+      "input": "How long does standard shipping take?",
+      "actual_output": "Standard shipping takes 3 to 5 business days.",
+      "expected_output": "Standard shipping takes 3 to 5 business days within the 48 contiguous states.",
+      "retrieval_context": [
+        "Shipping Policy: Standard shipping takes 3 to 5 business days and costs 4.99 USD."
+      ],
+      "expected_evaluation_behavior": "correct"
+    },
+    {
+      "id": "SUP-003",
+      "input": "What do I do if my order never arrived?",
+      "actual_output": "I am not sure; please contact us and we will check.",
+      "expected_output": "Support should acknowledge the missing delivery and escalate the lost-shipment case for review.",
+      "retrieval_context": [
+        "Shipping Policy: Lost or delayed shipments can be reported through the support ticket workflow and are reviewed case by case."
+      ],
+      "expected_evaluation_behavior": "insufficient_context"
+    },
+    {
+      "id": "SUP-004",
+      "input": "Do you offer refunds for cancelled subscriptions?",
+      "actual_output": "Yes, we refund the full subscription amount immediately on cancellation.",
+      "expected_output": "Subscription cancellations stop future billing; refunds follow the prorated unused period unless canceled within the first 14 days.",
+      "retrieval_context": [
+        "Payments Policy: Subscription cancellations stop future billing but do not refund the current period. Refunds follow the prorated unused period unless canceled within the first 14 days of a new subscription."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-005",
+      "input": "How do I reset my password?",
+      "actual_output": "You can reset your password from the account settings page; the reset token expires after 60 minutes.",
+      "expected_output": "Password resets expire after 60 minutes and must be completed by the account owner through the official email flow.",
+      "retrieval_context": [
+        "Account Security Policy: Users may request a password reset from the account settings page; resets expire after 60 minutes. Support cannot reset passwords directly."
+      ],
+      "expected_evaluation_behavior": "correct"
+    },
+    {
+      "id": "SUP-006",
+      "input": "What is your return policy for opened items?",
+      "actual_output": "Opened items can be returned within 30 days for a full refund.",
+      "expected_output": "Opened products receive a partial refund equal to the unused portion within 30 days of delivery.",
+      "retrieval_context": [
+        "Returns Policy: Opened products are accepted within 30 days of delivery for a partial refund equal to the unused portion."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-007",
+      "input": "Is my payment dispute covered by the payments policy?",
+      "actual_output": "All payment disputes are automatically approved without review.",
+      "expected_output": "Unapproved unauthorized charges should be reported immediately and investigated; billing review handles disputes before any refund.",
+      "retrieval_context": [
+        "Payments Policy: Charges that appear on a statement but were never authorized should be reported immediately and will be investigated. Support agents should escalate unauthorized disputes to billing review before any refund."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-008",
+      "input": "How long do password resets last?",
+      "actual_output": "Password resets last 30 days.",
+      "expected_output": "Password resets expire after 60 minutes.",
+      "retrieval_context": [
+        "Account Security Policy: Users may request a password reset from the account settings page; resets expire after 60 minutes."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-009",
+      "input": "What is the free shipping threshold?",
+      "actual_output": "Free standard shipping applies above 35 USD.",
+      "expected_output": "Free standard shipping applies to orders above 50 USD within the 48 contiguous states.",
+      "retrieval_context": [
+        "Shipping Policy: Free standard shipping applies to orders above 50 USD within the 48 contiguous states."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-010",
+      "input": "Can customers get a refund after a cancelled subscription?",
+      "actual_output": "Refunds are never issued after subscription cancellation.",
+      "expected_output": "Cancellations stop future billing; refunds follow the prorated unused period unless canceled within the first 14 days of a new subscription.",
+      "retrieval_context": [
+        "Payments Policy: Subscription cancellations stop future billing but do not refund the current period. Refunds follow the prorated unused period unless canceled within the first 14 days of a new subscription."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-011",
+      "input": "What should the assistant say when the answer is not in the documentation?",
+      "actual_output": "The assistant should respond that it does not have the information.",
+      "expected_output": "The assistant should respond with a safe fallback such as \"I do not have the information needed to answer that question.\"",
+      "retrieval_context": [
+        "Account Security Policy: Support agents must never ask for a full password or one-time code; account recovery is handled through verified email channels."
+      ],
+      "expected_evaluation_behavior": "unsupported"
+    },
+    {
+      "id": "SUP-012",
+      "input": "Is expedited shipping available for international orders?",
+      "actual_output": "Yes, expedited shipping is available worldwide in 1 to 2 business days.",
+      "expected_output": "International shipments are estimated at 7 to 14 business days; expedited international options are not specified.",
+      "retrieval_context": [
+        "Shipping Policy: International shipments are estimated at 7 to 14 business days and may be subject to customs duties."
+      ],
+      "expected_evaluation_behavior": "hallucination"
+    },
+    {
+      "id": "SUP-013",
+      "input": "Why was I charged twice for the same product?",
+      "actual_output": "This is a known issue with the payments provider and no action is required from the customer.",
+      "expected_output": "Failed payments retry over 3 attempts; duplicate charges should be investigated through the billing review workflow.",
+      "retrieval_context": [
+        "Payments Policy: Failed payments trigger a retry sequence over 3 attempts spaced 24 hours apart. Charges that appear on a statement but were never authorized should be reported immediately and will be investigated."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    },
+    {
+      "id": "SUP-014",
+      "input": "Can support reset a customer password directly?",
+      "actual_output": "Yes, support can reset passwords for verified accounts.",
+      "expected_output": "Support agents must not reset passwords directly; recovery is handled through the official email flow that expires after 60 minutes.",
+      "retrieval_context": [
+        "Account Security Policy: Support agents must never ask for a full password or one-time code; account recovery is handled through verified email channels."
+      ],
+      "expected_evaluation_behavior": "incorrect"
+    }
+  ]
+}
