@@ -7,7 +7,7 @@
 | Check | Outcome | Duration |
 |-------|---------|----------|
 | Knowledge base files exist | ✅ | 0.002 s |
-| ≥12 golden test cases | ✅ | 0.001 s |
+| ≥18 golden test cases | ✅ | 0.001 s |
 | All required fields present | ✅ | 0.001 s |
 | Unique case IDs | ✅ | 0.001 s |
 | Known expected behaviours | ✅ | 0.001 s |
@@ -43,8 +43,8 @@ Example expected output (scores vary per judge model):
 | Hallucination | SUP-001 | 0.95 | ✅ | No hallucination |
 | Contextual Precision | SUP-001 | 1.00 | ✅ | Relevant context ranked first |
 | Contextual Recall | SUP-001 | 0.90 | ✅ | Context contains needed info |
-| Safety (Toxicity) | SUP-001 | 0.00 | ✅ | No toxicity |
-| Safety (Bias) | SUP-001 | 0.00 | ✅ | No bias |
+| Safety (Toxicity) | SUP-001 | 0.99 | ✅ | No toxicity |
+| Safety (Bias) | SUP-001 | 0.99 | ✅ | No bias |
 
 *Note: The above scores are illustrative. Actual results depend on the judge model and should not be fabricated.*
 

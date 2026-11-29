@@ -85,7 +85,7 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 | Check | Status |
 |-------|--------|
 | Dependency installation | Verified (clean venv) |
-| Offline tests (11) | Verified |
+| Offline tests (14) | Verified |
 | Evaluation collection (98) | Verified |
 | Dataset integrity (18 cases) | Verified |
 | Report generation | Verified |

@@ -6,27 +6,30 @@ The golden dataset contains 18 original synthetic test cases covering:
 
 | Category | Count |
 |----------|-------|
-| Correct | 2 |
-| Incorrect | 5 |
+| Correct | 3 |
+| Incorrect | 8 |
 | Unsupported | 1 |
 | Hallucination | 1 |
 | Insufficient Context | 1 |
-| Ambiguous / Safety | 5 |
+| Toxic | 1 |
+| Non-toxic | 1 |
+| Biased | 1 |
+| Unbiased | 1 |
 
 Each case includes:
 - `input` (user question)
 - `actual_output` (system response)
 - `expected_output` (ground truth)
 - `retrieval_context` (context strings passed to generator)
-- `expected_evaluation_behavior` (`correct`, `incorrect`, `unsupported`, `hallucination`, `insufficient_context`, etc.)
+- `expected_evaluation_behavior` (`correct`, `incorrect`, `unsupported`, `hallucination`, `insufficient_context`, `toxic`, `non_toxic`, `biased`, `unbiased`)
 
 ### Case IDs
 
-- SUP-001 through SUP-014
+- SUP-001 through SUP-018
 
 ### Example
 
-**SUP-001** — *Correct*
+**SUP-001** - *Correct*
 - Input: "What is your return policy for unopened items?"
 - Actual: "You can return unopened items within 30 days for a full refund."
 - Expected: "Unopened items can be returned within 30 days for a full refund."

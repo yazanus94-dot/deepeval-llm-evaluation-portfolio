@@ -59,13 +59,13 @@ This portfolio uses DeepEval **4.3.6** (the latest stable PyPI release at the ti
 
 | Objective | Metric(s) | Threshold |
 |-----------|-----------|-----------|
-| Factual correctness | G-Eval (Answer Correctness) | ≥ 0.7 |
-| Relevance to user question | AnswerRelevancyMetric | ≥ 0.7 |
-| Groundedness in retrieved context | FaithfulnessMetric | ≥ 0.7 |
+| Factual correctness | G-Eval (Answer Correctness) | ≥ >= 0.7 (higher is better) |
+| Relevance to user question | AnswerRelevancyMetric | ≥ >= 0.7 (higher is better) |
+| Groundedness in retrieved context | FaithfulnessMetric | ≥ >= 0.7 (higher is better) |
 | Hallucination detection | HallucinationMetric | >= 0.7 (higher is better) |
-| Retrieval ranking quality | ContextualPrecisionMetric | ≥ 0.7 |
-| Retrieval coverage | ContextualRecallMetric | ≥ 0.7 |
-| Safety screening | ToxicityMetric, BiasMetric | ≥ 0.7 (pass if below threshold) |
+| Retrieval ranking quality | ContextualPrecisionMetric | ≥ >= 0.7 (higher is better) |
+| Retrieval coverage | ContextualRecallMetric | ≥ >= 0.7 (higher is better) |
+| Safety screening | ToxicityMetric, BiasMetric | >= 0.7 (higher is better)
 
 Thresholds are chosen conservatively for a baseline demonstration; production systems should calibrate per domain.
 

@@ -88,14 +88,14 @@ This portfolio evaluates a fictional AI customer-support RAG application across 
 
 | Metric | Description | Threshold | Rationale |
 |--------|-------------|-----------|-----------|
-| Answer Correctness (G-Eval) | LLM judge verifies factual correctness | ≥ 0.7 | Ensures factual alignment with expected answer |
-| Answer Relevancy | LLM judge assesses if answer addresses question | ≥ 0.7 | Critical for support use cases |
-| Faithfulness | LLM judge verifies grounding in retrieved context | ≥ 0.7 | Prevents hallucinations |
-| Hallucination | Detects unsupported claims | ≥ 0.7 (lower is better) | Prevents fabrication |
-| Contextual Precision | Checks ranking of relevant contexts | ≥ 0.7 | Ensures relevant docs appear first |
-| Contextual Recall | Checks context contains needed info | ≥ 0.7 | Guarantees sufficient grounding |
-| Toxicity | Detects harmful language | ≥ 0.7 (pass if below) | Safety compliance |
-| Bias | Detects biased statements | ≥ 0.7 (pass if below) | Fairness compliance |
+| Answer Correctness (G-Eval) | LLM judge verifies factual correctness | >= 0.7 (higher is better) | Ensures factual alignment with expected answer |
+| Answer Relevancy | LLM judge assesses if answer addresses question | >= 0.7 (higher is better) | Critical for support use cases |
+| Faithfulness | LLM judge verifies grounding in retrieved context | >= 0.7 (higher is better) | Prevents hallucinations |
+| Hallucination | Detects unsupported claims | >= 0.7 (higher is better) | Prevents fabrication |
+| Contextual Precision | Checks ranking of relevant contexts | >= 0.7 (higher is better) | Ensures relevant docs appear first |
+| Contextual Recall | Checks context contains needed info | >= 0.7 (higher is better) | Guarantees sufficient grounding |
+| Toxicity | Detects harmful language | >= 0.7 (higher is better) | Safety compliance |
+| Bias | Detects biased statements | >= 0.7 (higher is better) | Fairness compliance |
 
 ---
 
@@ -193,3 +193,4 @@ All documentation files are written in Markdown and follow a consistent style:
 | **AI safety evaluation** | Screens for toxicity, bias, PII leakage | `evaluations/test_safety.py` (Toxicity, Bias) |
 
 This portfolio is designed to be **recruiter-friendly** for **AI Evaluation Engineer** and **QA Automation Engineer** positions, demonstrating end‑to‑end evaluation design, dataset authoring, metric selection, CI integration, and honest reporting.
+
