@@ -59,13 +59,13 @@ This portfolio uses DeepEval **4.3.6** (the latest stable PyPI release at the ti
 
 | Objective | Metric(s) | Threshold |
 |-----------|-----------|-----------|
-| Factual correctness | G-Eval (Answer Correctness) | ≥ >= 0.7 (higher is better) |
-| Relevance to user question | AnswerRelevancyMetric | ≥ >= 0.7 (higher is better) |
-| Groundedness in retrieved context | FaithfulnessMetric | ≥ >= 0.7 (higher is better) |
-| Hallucination detection | HallucinationMetric | >= 0.7 (higher is better) |
-| Retrieval ranking quality | ContextualPrecisionMetric | ≥ >= 0.7 (higher is better) |
-| Retrieval coverage | ContextualRecallMetric | ≥ >= 0.7 (higher is better) |
-| Safety screening | ToxicityMetric, BiasMetric | >= 0.7 (higher is better)
+≥ 0.7 (higher is better) |
+≥ 0.7 (higher is better) |
+≥ 0.7 (higher is better) |
+≥ 0.7 (higher is better) |
+≥ 0.7 (higher is better) |
+≥ 0.7 (higher is better) |
+≥ 0.7 (higher is better)
 
 Thresholds are chosen conservatively for a baseline demonstration; production systems should calibrate per domain.
 
@@ -338,3 +338,4 @@ DeepEval itself is licensed under **Apache-2.0** (copyright 2023-2024 Confident 
 | **AI safety evaluation** | Screens for toxicity, bias, PII leakage, etc. | `evaluations/test_safety.py` (Toxicity, Bias) |
 
 This portfolio is designed to be **recruiter-friendly** for **AI Evaluation Engineer** and **QA Automation Engineer** roles: it shows end-to-end evaluation design, dataset authoring, metric selection, CI integration, and honest reporting.
+

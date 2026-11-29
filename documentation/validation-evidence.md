@@ -74,7 +74,9 @@ Result: report generated from the real pytest JSON report. Summary: 11 total, 11
 
 ### 2.7 Security Scan
 
-No credentials or personal computer paths are exposed in the repository. API keys are read only from environment variables and are never printed.
+Method: manual tracked-repository pattern scan using `git grep` for `strict_mode=True`, `C:\Users`, `sk-proj-`, `sk-live-`, `ghp_`, `AKIA`, and `BEGIN PRIVATE KEY`.
+
+Result: no matches found. No dedicated security-scanning tool was executed.
 
 ### 2.8 Live Evaluation Status
 
@@ -86,7 +88,7 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 |-------|--------|
 | Dependency installation | Verified (clean venv) |
 | Offline tests (14) | Verified |
-| Evaluation collection (98) | Verified |
+| Evaluation collection (126) | Verified |
 | Dataset integrity (18 cases) | Verified |
 | Report generation | Verified |
 | Security scan | Verified |

@@ -1,7 +1,6 @@
 name: Offline Support RAG Evaluation Tests
 
 on:
-  workflow_dispatch:
   push:
     paths:
       - "tests/**"
@@ -10,6 +9,8 @@ on:
       - "src/**"
       - "scripts/**"
       - "requirements.txt"
+      - "README.md"
+      - "documentation/**"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
@@ -19,7 +20,10 @@ on:
       - "src/**"
       - "scripts/**"
       - "requirements.txt"
+      - "README.md"
+      - "documentation/**"
       - ".github/workflows/tests.yml"
+  workflow_dispatch:
 
 jobs:
   offline-tests:
