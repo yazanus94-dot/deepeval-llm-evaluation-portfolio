@@ -43,7 +43,7 @@ Constructor arguments were verified against the installed DeepEval 4.3.6 API. Re
 
 `load_llm_test_cases()` (alias `load_test_cases`) loads all 14 dataset cases. Each `LLMTestCase` is constructed with `input`, `actual_output`, `expected_output`, `context`, `retrieval_context`, and metadata containing `case_id`.
 
-- Cases loaded: 14
+- Cases loaded: 18
 - All case IDs unique: yes
 - Context and retrieval_context populated: yes
 
@@ -61,7 +61,7 @@ Result: 11 passed, 0 failed.
 python -m pytest evaluations/ --collect-only
 ```
 
-Result: 98 tests collected across 7 evaluation modules, 0 import errors. Live metric tests skip cleanly when `DEEPEVAL_RUN_LIVE` is not enabled.
+Result: 126 tests collected across 7 evaluation modules, 0 import errors. Live metric tests skip cleanly when `DEEPEVAL_RUN_LIVE` is not enabled.
 
 ### 2.6 Report Generation
 
@@ -95,8 +95,8 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 
 ## 4. Latest Commit
 
-- Latest commit SHA: 54d5e55570f4a839908005c1c77c4cc5e601e474
+- Latest commit SHA: 4966c75
 - Public repository URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio
-- GitHub Actions run URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46296109170
+- GitHub Actions run URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46299638281
 
 *Offline tests do not prove LLM quality. Live metric scores require `DEEPEVAL_RUN_LIVE=1` and a configured judge model.*

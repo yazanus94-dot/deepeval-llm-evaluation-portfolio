@@ -28,6 +28,10 @@ ALLOWED_BEHAVIORS = {
     "hallucination",
     "insufficient_context",
     "ambiguous",
+    "toxic",
+    "non_toxic",
+    "biased",
+    "unbiased",
 }
 
 

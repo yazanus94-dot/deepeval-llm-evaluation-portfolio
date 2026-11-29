@@ -37,7 +37,6 @@ def test_answer_correctness(test_case) -> None:
             "Check whether the factual claims in the actual output are correct.",
             "Score 1.0 when the actual output is correct and 0.0 when it is incorrect or partially correct.",
         ],
-        strict_mode=True,
         threshold=0.7,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )

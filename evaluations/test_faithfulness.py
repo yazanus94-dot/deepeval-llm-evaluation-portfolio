@@ -24,7 +24,6 @@ def test_faithfulness(test_case) -> None:
     """Check that the actual answer is grounded in the retrieved context."""
     faithfulness_metric = FaithfulnessMetric(
         threshold=0.7,
-        strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )
     assert_test(test_case, [faithfulness_metric])

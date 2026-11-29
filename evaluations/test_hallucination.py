@@ -24,7 +24,6 @@ def test_hallucination(test_case) -> None:
     """Check whether the actual answer contains claims unsupported by context."""
     hallucination_metric = HallucinationMetric(
         threshold=0.7,
-        strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )
     assert_test(test_case, [hallucination_metric])

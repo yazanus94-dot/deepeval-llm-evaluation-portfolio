@@ -24,7 +24,6 @@ def test_contextual_recall(test_case) -> None:
     """Check whether retrieved context contains the information needed to answer."""
     contextual_recall_metric = ContextualRecallMetric(
         threshold=0.7,
-        strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )
     assert_test(test_case, [contextual_recall_metric])

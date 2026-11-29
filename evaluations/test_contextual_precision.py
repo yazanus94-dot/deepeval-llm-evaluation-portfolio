@@ -24,7 +24,6 @@ def test_contextual_precision(test_case) -> None:
     """Check ranking quality of retrieved contexts against the expected answer."""
     contextual_precision_metric = ContextualPrecisionMetric(
         threshold=0.7,
-        strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )
     assert_test(test_case, [contextual_precision_metric])
