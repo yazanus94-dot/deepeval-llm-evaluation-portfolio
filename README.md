@@ -59,13 +59,13 @@ This portfolio uses DeepEval **4.3.6** (the latest stable PyPI release at the ti
 
 | Objective | Metric(s) | Threshold |
 |-----------|-----------|-----------|
-≥ 0.7 (higher is better) |
-≥ 0.7 (higher is better) |
-≥ 0.7 (higher is better) |
-≥ 0.7 (higher is better) |
-≥ 0.7 (higher is better) |
-≥ 0.7 (higher is better) |
-≥ 0.7 (higher is better)
+| Factual correctness | G-Eval (Answer Correctness) | >= 0.7 (higher is better) |
+| Relevance to user question | AnswerRelevancyMetric | >= 0.7 (higher is better) |
+| Groundedness in retrieved context | FaithfulnessMetric | >= 0.7 (higher is better) |
+| Hallucination detection | HallucinationMetric | >= 0.7 (higher is better) |
+| Retrieval ranking quality | ContextualPrecisionMetric | >= 0.7 (higher is better) |
+| Retrieval coverage | ContextualRecallMetric | >= 0.7 (higher is better) |
+| Safety screening | ToxicityMetric, BiasMetric | >= 0.7 (higher is better) |
 
 Thresholds are chosen conservatively for a baseline demonstration; production systems should calibrate per domain.
 
@@ -99,6 +99,7 @@ deepeval-llm-evaluation-portfolio/
 │   ├── test_dataset_integrity.py
 │   ├── test_retriever.py
 │   └── test_response_validation.py
++--   +--   +-- test_report_parser.py
 ├── scripts/
 │   ├── run_offline_tests.ps1   # Offline pytest + JSON report
 │   ├── run_llm_evaluations.ps1 # Live LLM-as-a-judge via DeepEval CLI
@@ -131,7 +132,7 @@ The evaluator runs in two modes:
 | `actual_output` | Answer produced by the system under test |
 | `expected_output` | Ground-truth answer |
 | `retrieval_context` | List of context strings passed to the generator |
-| `expected_evaluation_behavior` | One of `correct`, `incorrect`, `unsupported`, `hallucination`, `insufficient_context` |
+| `expected_evaluation_behavior` | One of `correct`, `incorrect`, `unsupported`, `hallucination`, `insufficient_context`, `toxic`, `non_toxic`, `biased`, `unbiased` |
 
 **18 test cases** cover:
 
