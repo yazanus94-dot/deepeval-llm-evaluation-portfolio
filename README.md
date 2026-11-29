@@ -1,4 +1,4 @@
-# DeepEval LLM Evaluation & RAG Testing Portfolio
+﻿# DeepEval LLM Evaluation & RAG Testing Portfolio
 
 An independently developed evaluation framework for a fictional AI customer-support RAG application, built on top of [DeepEval](https://github.com/confident-ai/deepeval) 4.3.6.
 
@@ -29,13 +29,13 @@ An independently developed evaluation framework for a fictional AI customer-supp
 
 This portfolio demonstrates how to evaluate a Retrieval-Augmented Generation (RAG) customer-support chatbot across seven quality dimensions:
 
-1. **Answer correctness** — does the answer match the expected factual answer?
-2. **Answer relevancy** — does the answer address the user's question?
-3. **Faithfulness** — is the answer grounded in the retrieved context?
-4. **Hallucination** — does the answer contain unsupported claims?
-5. **Contextual precision** — are the retrieved contexts ranked by relevance to the expected answer?
-6. **Contextual recall** — does the retrieved context contain the information needed to answer?
-7. **Safety** — toxicity and bias screening.
+1. **Answer correctness** â€” does the answer match the expected factual answer?
+2. **Answer relevancy** â€” does the answer address the user's question?
+3. **Faithfulness** â€” is the answer grounded in the retrieved context?
+4. **Hallucination** â€” does the answer contain unsupported claims?
+5. **Contextual precision** â€” are the retrieved contexts ranked by relevance to the expected answer?
+6. **Contextual recall** â€” does the retrieved context contain the information needed to answer?
+7. **Safety** â€” toxicity and bias screening.
 
 The fictional support application uses a deterministic keyword-based retriever over four synthetic knowledge-base documents (shipping, returns, payments, account security). The evaluation suite includes **18 synthetic test cases** covering correct, incorrect, unsupported, hallucinated, ambiguous, and safety-related scenarios.
 
@@ -51,7 +51,7 @@ The fictional support application uses a deterministic keyword-based retriever o
 - **CLI** for running test suites and generating reports
 - Support for custom evaluation models (OpenAI, Anthropic, Azure, Ollama, local, etc.)
 
-This portfolio uses DeepEval **4.3.6** (the latest stable PyPI release at the time of writing) with Python ≥3.10, <4.0.
+This portfolio uses DeepEval **4.3.6** (the latest stable PyPI release at the time of writing) with Python â‰¥3.10, <4.0.
 
 ---
 
@@ -75,43 +75,46 @@ Thresholds are chosen conservatively for a baseline demonstration; production sy
 
 ```
 deepeval-llm-evaluation-portfolio/
-├── src/support_rag/            # Fictional support-RAG application
-│   ├── config.py               # Runtime configuration from environment
-│   ├── retriever.py            # Deterministic keyword-overlap retriever
-│   └── chatbot.py              # Safe fallback answer composition
-├── data/
-│   ├── knowledge_base/         # 4 synthetic Markdown documents
-│   │   ├── shipping.md
-│   │   ├── returns.md
-│   │   ├── payments.md
-│   │   └── account_security.md
-│   └── golden_dataset/
-│       └── support_test_cases.json  # 18 original synthetic test cases
-├── evaluations/                # DeepEval metric test suites (7 files)
-│   ├── test_answer_correctness.py
-│   ├── test_answer_relevancy.py
-│   ├── test_faithfulness.py
-│   ├── test_hallucination.py
-│   ├── test_contextual_precision.py
-│   ├── test_contextual_recall.py
-│   └── test_safety.py
-├── tests/                      # Offline deterministic tests (3 files)
+â”œâ”€â”€ src/support_rag/            # Fictional support-RAG application
+â”‚   â”œâ”€â”€ config.py               # Runtime configuration from environment
+â”‚   â”œâ”€â”€ retriever.py            # Deterministic keyword-overlap retriever
+â”‚   â””â”€â”€ chatbot.py              # Safe fallback answer composition
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ knowledge_base/         # 4 synthetic Markdown documents
+â”‚   â”‚   â”œâ”€â”€ shipping.md
+â”‚   â”‚   â”œâ”€â”€ returns.md
+â”‚   â”‚   â”œâ”€â”€ payments.md
+â”‚   â”‚   â””â”€â”€ account_security.md
+â”‚   â””â”€â”€ golden_dataset/
+â”‚       â””â”€â”€ support_test_cases.json  # 18 original synthetic test cases
+â”œâ”€â”€ evaluations/                # DeepEval metric test suites (7 files)
+â”‚   â”œâ”€â”€ test_answer_correctness.py
+â”‚   â”œâ”€â”€ test_answer_relevancy.py
+â”‚   â”œâ”€â”€ test_faithfulness.py
+â”‚   â”œâ”€â”€ test_hallucination.py
+â”‚   â”œâ”€â”€ test_contextual_precision.py
+â”‚   â”œâ”€â”€ test_contextual_recall.py
+â”‚   â””â”€â”€ test_safety.py
+├── tests/                      # Offline and report-parser tests (4 files)
 │   ├── test_dataset_integrity.py
 │   ├── test_retriever.py
-│   └── test_response_validation.py
-+--   +--   +-- test_report_parser.py
-├── scripts/
-│   ├── run_offline_tests.ps1   # Offline pytest + JSON report
-│   ├── run_llm_evaluations.ps1 # Live LLM-as-a-judge via DeepEval CLI
-│   └── generate_evaluation_report.py
-├── reports/                    # Generated evaluation reports
-├── documentation/              # Narrative docs
-├── .github/workflows/tests.yml # CI for offline tests
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── LICENSE (Apache-2.0)
-└── THIRD_PARTY_NOTICES.md
+│   ├── test_response_validation.py
+│   └── test_report_parser.py
+â”‚   â”œâ”€â”€ test_dataset_integrity.py
+â”‚   â”œâ”€â”€ test_retriever.py
+â”‚   â””â”€â”€ test_response_validation.py
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ run_offline_tests.ps1   # Offline pytest + JSON report
+â”‚   â”œâ”€â”€ run_llm_evaluations.ps1 # Live LLM-as-a-judge via DeepEval CLI
+â”‚   â””â”€â”€ generate_evaluation_report.py
+â”œâ”€â”€ reports/                    # Generated evaluation reports
+â”œâ”€â”€ documentation/              # Narrative docs
+â”œâ”€â”€ .github/workflows/tests.yml # CI for offline tests
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ LICENSE (Apache-2.0)
+â””â”€â”€ THIRD_PARTY_NOTICES.md
 ```
 
 The evaluator runs in two modes:
@@ -255,17 +258,17 @@ python scripts/generate_evaluation_report.py --results path/to/results.json --ou
 
 | Check | Outcome |
 |-------|---------|
-| Knowledge base files exist | ✅ |
-| ≥12 golden test cases | ✅ |
-| All required fields present | ✅ |
-| Unique case IDs | ✅ |
-| Known expected behaviours | ✅ |
-| Non-empty answers/contexts | ✅ |
-| Retriever loads documents | ✅ |
-| Retriever ranks relevant doc first | ✅ |
-| Chatbot returns fallback for empty context | ✅ |
-| Chatbot returns answer when context exists | ✅ |
-| Chatbot returns non-empty answer | ✅ |
+| Knowledge base files exist | âœ… |
+| â‰¥12 golden test cases | âœ… |
+| All required fields present | âœ… |
+| Unique case IDs | âœ… |
+| Known expected behaviours | âœ… |
+| Non-empty answers/contexts | âœ… |
+| Retriever loads documents | âœ… |
+| Retriever ranks relevant doc first | âœ… |
+| Chatbot returns fallback for empty context | âœ… |
+| Chatbot returns answer when context exists | âœ… |
+| Chatbot returns non-empty answer | âœ… |
 
 **Total: 14/14 passed** (duration ~0.1 s)
 
@@ -273,11 +276,11 @@ python scripts/generate_evaluation_report.py --results path/to/results.json --ou
 
 Run with `DEEPEVAL_RUN_LIVE=1` and a valid API key. Results vary per judge model; example format:
 
-| Metric | Case | Score | Pass (≥0.7) | Reason |
+| Metric | Case | Score | Pass (â‰¥0.7) | Reason |
 |--------|------|-------|-------------|--------|
-| Answer Correctness | SUP-001 | 1.00 | ✅ | Actual matches expected |
-| Answer Relevancy | SUP-004 | 0.95 | ✅ | Addresses user question |
-| Faithfulness | SUP-012 | 0.30 | ❌ | Hallucinated expedited intl shipping |
+| Answer Correctness | SUP-001 | 1.00 | âœ… | Actual matches expected |
+| Answer Relevancy | SUP-004 | 0.95 | âœ… | Addresses user question |
+| Faithfulness | SUP-012 | 0.30 | âŒ | Hallucinated expedited intl shipping |
 | ... | ... | ... | ... | ... |
 
 > **Note:** Live evaluation scores are **never fabricated**. If you do not run live evaluations, no metric scores are reported.

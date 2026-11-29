@@ -53,7 +53,7 @@ Constructor arguments were verified against the installed DeepEval 4.3.6 API. Re
 python -m pytest tests/ -q
 ```
 
-Result: 11 passed, 0 failed.
+Result: 14 passed, 0 failed.
 
 ### 2.5 Evaluation Collection
 
@@ -70,7 +70,7 @@ python -m pytest tests/ -q --json-report --json-report-file=reports/offline-test
 python scripts/generate_evaluation_report.py --results reports/offline-tests.json --output reports/evaluation-report.md
 ```
 
-Result: report generated from the real pytest JSON report. Summary: 11 total, 11 passed, 0 failed, 0 skipped, 0 errors. No scores were fabricated.
+Result: report generated from the real pytest JSON report. Summary: 14 total, 14 passed, 0 failed, 0 skipped, 0 errors. No scores were fabricated.
 
 ### 2.7 Security Scan
 
@@ -95,10 +95,9 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 | Live LLM-as-a-judge evaluations | Not executed (no API credentials; skipped by design) |
 | GitHub Actions run | Passed (see run URL above) |
 
-## 4. Latest Commit
+## 4. Last verified validation baseline
 
-- Latest commit SHA: eb228c2
-- Public repository URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio
-- GitHub Actions run URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46310193511
+- Tested commit: `f4ab20c6870df0cf373bfac94fab76afa9053ba0`
+- Matching successful Actions run: `https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46310271279`
 
 *Offline tests do not prove LLM quality. Live metric scores require `DEEPEVAL_RUN_LIVE=1` and a configured judge model.*
