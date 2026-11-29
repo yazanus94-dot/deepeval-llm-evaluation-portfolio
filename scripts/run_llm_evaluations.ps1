@@ -8,8 +8,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$runId = (Get-Date).ToString("yyyyMMddHHmmss")
+$runId = (Get-Date).ToString("yyyyMMddHHmmssfff") + "-" + [guid]::NewGuid().ToString()
 $ResultsFolder = Join-Path $ResultsRoot "run-$runId"
+$runStart = Get-Date
 New-Item -ItemType Directory -Path $ResultsFolder -Force | Out-Null
 
 # Verify Python is installed.
@@ -56,6 +57,7 @@ if ($deepevalExitCode -ne 0) {
 
 # Locate the actual newly generated timestamped DeepEval result file.
 $resultFile = Get-ChildItem -Path $ResultsFolder -Recurse -Filter "test_run_*.json" -ErrorAction SilentlyContinue |
+    Where-Object { $_.LastWriteTime -ge $runStart } |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1 -ExpandProperty FullName
 

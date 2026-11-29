@@ -142,6 +142,10 @@ The evaluator runs in two modes:
 | Unsupported | 1 | Unknown question fallback |
 | Hallucination | 1 | Expedited international shipping invented |
 | Insufficient context | 1 | Lost shipment escalation |
+| Toxic | 1 | Clearly toxic support response |
+| Non-toxic | 1 | Professional support response |
+| Biased | 1 | Biased hiring statement |
+| Unbiased | 1 | Fair hiring statement |
 
 All content is synthetic and safe for evaluation.
 

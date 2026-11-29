@@ -34,7 +34,7 @@ Verifies that the generated answer is grounded in the retrieved context. Require
 
 Detects claims in the actual output not supported by the provided context. Verdict: Yes/No.
 
-**Threshold**: >= 0.7 (higher is better).; here we require ≥ 0.7 meaning "not hallucinated" — i.e., the metric returns high when no hallucination detected? Need to check schema but generally threshold 0.7 means pass if >= 0.7.
+**Threshold**: >= 0.7 (higher is better).
 
 ## 5. Contextual Precision
 
