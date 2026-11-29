@@ -21,7 +21,7 @@ An independently developed evaluation framework for a fictional AI customer-supp
 11. [Reporting](#reporting)
 12. [Limitations](#limitations)
 13. [Third-Party Attribution](#third-party-attribution)
-18. [Key Distinctions](#key-distinctions)
+14. [Key Distinctions](#key-distinctions)
 
 ---
 
@@ -226,7 +226,7 @@ python -m pytest tests/ -q --json-report --json-report-file=reports/offline-test
 python scripts/generate_evaluation_report.py --results reports/offline-tests.json --output reports/evaluation-report.md
 ```
 
-Output: `reports/evaluation-report.md` with a summary of 11 passed checks.
+Output: `reports/evaluation-report.md` with a summary of 14 passed checks.
 
 ### Live LLM-as-a-Judge Evaluations (requires API key)
 
@@ -266,7 +266,7 @@ python scripts/generate_evaluation_report.py --results path/to/results.json --ou
 | Chatbot returns answer when context exists | ✅ |
 | Chatbot returns non-empty answer | ✅ |
 
-**Total: 11/11 passed** (duration ~0.1 s)
+**Total: 14/14 passed** (duration ~0.1 s)
 
 ### Live LLM-as-a-Judge Results
 
@@ -300,8 +300,8 @@ Example offline report:
 - Run ID: `local-run`
 - Mode: **offline**
 - Dataset: support_rag_synthetic_v1 (18 cases)
-- Total checks executed: 11
-- Passed: 11, Failed: 0, Skipped: 0
+- Total checks executed: 14
+- Passed: 14, Failed: 0, Skipped: 0
 ...
 ```
 

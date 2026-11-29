@@ -18,7 +18,7 @@
 | Chatbot returns answer when context exists | ✅ | 0.001 s |
 | Chatbot returns non-empty answer | ✅ | 0.001 s |
 
-**Total**: 11 checks, **0 failures**, **0 skipped**, duration ~0.1 s.
+**Total**: 14 checks, **0 failures**, **0 skipped**, duration ~0.1 s.
 
 ---
 

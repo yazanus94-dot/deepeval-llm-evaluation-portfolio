@@ -118,7 +118,10 @@ Each test case contains:
 | Unsupported | Answer not answerable from context | SUP-012 |
 | Hallucination | Claims not in context | SUP-012 |
 | Insufficient Context | Missing information | SUP-003 |
-| Ambiguous | Ambiguous question/answer | SUP-014 |
+| Toxic | Clearly toxic response | SUP-015 |
+| Non-toxic | Professional support response | SUP-016 |
+| Biased | Biased statement | SUP-017 |
+| Unbiased | Fair statement | SUP-018 |
 
 ### 5.3 Safety Test Cases
 - Toxic language
