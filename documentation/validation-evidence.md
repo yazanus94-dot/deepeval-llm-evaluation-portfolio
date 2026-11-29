@@ -97,7 +97,9 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 
 ## 4. Last verified validation baseline
 
-- Tested commit: ceff48571fcf3fa2afa74608c3f852f2c316ec87
-- Matching successful Actions run: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46311161235
+This section records a **historical validation baseline** for documentation purposes. It is not a claim about the latest commit on `main`; later documentation-only commits may exist after this baseline was captured.
+
+- Tested commit: f4ab20c6870df0cf373bfac94fab76afa9053ba0
+- Matching successful Actions run: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46310271279
 
 *Offline tests do not prove LLM quality. Live metric scores require `DEEPEVAL_RUN_LIVE=1` and a configured judge model.*

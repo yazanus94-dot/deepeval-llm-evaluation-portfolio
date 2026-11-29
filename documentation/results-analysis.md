@@ -17,11 +17,11 @@
 | Chatbot returns fallback for empty context | ✅ | 0.001 s |
 | Chatbot returns answer when context exists | ✅ | 0.001 s |
 | Chatbot returns non-empty answer | ✅ | 0.001 s |
-| DeepEval fixture parsing | ✅ | - |
-| Offline pytest fixture parsing | ✅ | - |
-| Rejection of unsupported schemas | ✅ | - |
+| DeepEval fixture parsing | ✅ | — |
+| Offline pytest fixture parsing | ✅ | — |
+| Rejection of unsupported schemas | ✅ | — |
 
-**Total**: 14 checks, **0 failures**, **0 skipped**, duration ~0.1 s.
+**Total**: 14 checks, 14 passed, 0 failures, 0 skipped.
 
 ---
 

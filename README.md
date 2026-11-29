@@ -100,9 +100,6 @@ deepeval-llm-evaluation-portfolio/
 │   ├── test_retriever.py
 │   ├── test_response_validation.py
 │   └── test_report_parser.py
-â”‚   â”œâ”€â”€ test_dataset_integrity.py
-â”‚   â”œâ”€â”€ test_retriever.py
-â”‚   â””â”€â”€ test_response_validation.py
 â”œâ”€â”€ scripts/
 â”‚   â”œâ”€â”€ run_offline_tests.ps1   # Offline pytest + JSON report
 â”‚   â”œâ”€â”€ run_llm_evaluations.ps1 # Live LLM-as-a-judge via DeepEval CLI
