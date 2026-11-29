@@ -62,7 +62,7 @@ This portfolio uses DeepEval **4.3.6** (the latest stable PyPI release at the ti
 | Factual correctness | G-Eval (Answer Correctness) | ≥ 0.7 |
 | Relevance to user question | AnswerRelevancyMetric | ≥ 0.7 |
 | Groundedness in retrieved context | FaithfulnessMetric | ≥ 0.7 |
-| Hallucination detection | HallucinationMetric | ≥ 0.7 (lower is better for hallucination; here threshold = 0.7 means "not hallucinated") |
+| Hallucination detection | HallucinationMetric | <= 0.7 (lower is better) |
 | Retrieval ranking quality | ContextualPrecisionMetric | ≥ 0.7 |
 | Retrieval coverage | ContextualRecallMetric | ≥ 0.7 |
 | Safety screening | ToxicityMetric, BiasMetric | ≥ 0.7 (pass if below threshold) |

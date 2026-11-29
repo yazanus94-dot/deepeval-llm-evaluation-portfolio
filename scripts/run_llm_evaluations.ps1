@@ -2,7 +2,7 @@ param(
     [string]$Python = "python",
     [string]$DeepEval = "deepeval",
     [string]$TestPath = "evaluations",
-    [string]$ResultsFile = "tests/results/evaluation.json",
+    [string]$ResultsFolder = "tests/results",
     [string]$ReportFile = "reports/evaluation-report.md"
 )
 
@@ -20,9 +20,14 @@ if (-not (Get-Command $DeepEval -ErrorAction SilentlyContinue)) {
     exit 1
 }
 
+# Use DeepEval's official result storage folder.
+$env:DEEPEVAL_RESULTS_FOLDER = $ResultsFolder
+
 # Enable live evaluations for this run.
 $env:DEEPEVAL_RUN_LIVE = "1"
-$env:DEEPEVAL_JUDGE_MODEL = if ($env:DEEPEVAL_JUDGE_MODEL) { $env:DEEPEVAL_JUDGE_MODEL } else { "gpt-4o-mini" }
+if (-not $env:DEEPEVAL_JUDGE_MODEL) {
+    $env:DEEPEVAL_JUDGE_MODEL = "gpt-4o-mini"
+}
 
 # Verify DEEPEVAL_RUN_LIVE is enabled.
 if ($env:DEEPEVAL_RUN_LIVE -notmatch "^(1|true|yes|on)$") {
@@ -45,14 +50,18 @@ if ($deepevalExitCode -ne 0) {
     exit $deepevalExitCode
 }
 
-# Generate a report only from a real result file; never fabricate scores.
-if (-not (Test-Path $ResultsFile)) {
-    Write-Error "DeepEval result file not found: $ResultsFile. Report not generated."
+# Locate the actual newly generated timestamped DeepEval result file.
+$resultFile = Get-ChildItem -Path $ResultsFolder -Recurse -Filter "test_run_*.json" -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1 -ExpandProperty FullName
+
+if (-not $resultFile) {
+    Write-Error "No DeepEval test_run_*.json result file was found in '$ResultsFolder'."
     exit 1
 }
 
-Write-Host "Generating evaluation report from DeepEval results..."
-& $Python scripts/generate_evaluation_report.py --results $ResultsFile --output $ReportFile
+Write-Host "Generating evaluation report from DeepEval results: $resultFile"
+& $Python scripts/generate_evaluation_report.py --results $resultFile --output $ReportFile
 $reportExitCode = $LASTEXITCODE
 if ($reportExitCode -ne 0) {
     Write-Error "Report generation failed with exit code $reportExitCode."
@@ -61,5 +70,3 @@ if ($reportExitCode -ne 0) {
 
 Write-Host "Live LLM evaluation workflow completed successfully."
 exit 0
-" path">
-C:\Users\Souq AL_Bostan\Projects\my-first-project\deepeval-llm-evaluation-portfolio\scripts\run_llm_evaluations.ps1

@@ -41,7 +41,50 @@ def _summary(results: dict) -> dict:
     }
 
 
+def render_deepeval_markdown(results: dict) -> str:
+    test_cases = results.get("testCases") or []
+    metrics_scores = results.get("metricsScores") or []
+    lines: list[str] = []
+    lines.append("# Evaluation Report")
+    lines.append("")
+    lines.append("- Mode: **live** (DeepEval test run)")
+    lines.append(f"- Total test cases: {len(test_cases)}")
+    lines.append(f"- Passed: {results.get('testPassed', 0)}")
+    lines.append(f"- Failed: {results.get('testFailed', 0)}")
+    lines.append(f"- Run duration (s): {results.get('runDuration', 0.0)}")
+    lines.append(f"- Evaluation cost: {results.get('evaluationCost', 0.0)}")
+    lines.append("")
+    lines.append("## Metric scores")
+    lines.append("")
+    lines.append("| Metric | Passes | Fails | Errors | Scores |")
+    lines.append("| --- | --- | --- | --- | --- |")
+    for metric in metrics_scores:
+        scores = ", ".join(str(s) for s in (metric.get("scores") or []))
+        lines.append(
+            f"| {metric.get('metric', 'unknown')} | {metric.get('passes', 0)} | "
+            f"{metric.get('fails', 0)} | {metric.get('errors', 0)} | {scores} |"
+        )
+    lines.append("")
+    lines.append("## Test case results")
+    lines.append("")
+    for case in test_cases:
+        lines.append(f"### {case.get('name', 'unknown')}")
+        lines.append("")
+        lines.append(f"- Success: {case.get('success', False)}")
+        for metric in case.get("metricsData") or []:
+            lines.append(
+                f"- {metric.get('name', 'metric')}: score={metric.get('score')}, "
+                f"threshold={metric.get('threshold')}, success={metric.get('success')}, "
+                f"reason={metric.get('reason')}"
+            )
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
 def render_markdown(results: dict) -> str:
+    # DeepEval native test-run JSON schema.
+    if "testCases" in results and "metricsScores" in results:
+        return render_deepeval_markdown(results)
     summary = _summary(results)
     mode = str(results.get("mode") or "offline")
     run_id = str(results.get("run_id") or "local-run")
@@ -118,6 +161,12 @@ def main() -> int:
         raise FileNotFoundError(f"Results file not found: {results_path}")
 
     results = load_results(results_path)
+    if not isinstance(results, dict):
+        raise ValueError("Unsupported results format: expected a JSON object.")
+    is_pytest = "tests" in results or "summary" in results
+    is_deepeval = "testCases" in results and "metricsScores" in results
+    if not (is_pytest or is_deepeval):
+        raise ValueError("Unsupported results schema: expected pytest-json-report or DeepEval test_run JSON.")
     markdown = render_markdown(results)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(markdown, encoding="utf-8")

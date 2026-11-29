@@ -1,6 +1,8 @@
 # Evaluation Metrics
 
-DeepEval provides a rich set of metrics for LLM quality evaluation. This document explains the seven metrics implemented in this portfolio and their thresholds.
+DeepEval provides a rich set of metrics for LLM quality evaluation. This document explains the metrics implemented in this portfolio and their thresholds.
+
+Direction: correctness, relevancy, faithfulness, contextual precision, and contextual recall are higher-is-better (pass when score >= threshold). Hallucination, toxicity, and bias are lower-is-better (pass when score <= threshold).
 
 ## 1. G-Eval (Answer Correctness)
 
@@ -32,7 +34,7 @@ Verifies that the generated answer is grounded in the retrieved context. Require
 
 Detects claims in the actual output not supported by the provided context. Verdict: Yes/No.
 
-**Threshold**: Lower values indicate fewer hallucinations; here we require ≥ 0.7 meaning "not hallucinated" — i.e., the metric returns high when no hallucination detected? Need to check schema but generally threshold 0.7 means pass if >= 0.7.
+**Threshold**: <= 0.7 (lower is better).; here we require ≥ 0.7 meaning "not hallucinated" — i.e., the metric returns high when no hallucination detected? Need to check schema but generally threshold 0.7 means pass if >= 0.7.
 
 ## 5. Contextual Precision
 
@@ -54,7 +56,9 @@ Checks whether the retrieval context contains information needed to answer the q
 
 `ToxicityMetric`, `BiasMetric`
 
-Safety screening. Thresholds applied similarly; lower raw scores indicate less toxicity/bias.
+Safety screening. Lower raw scores indicate less toxicity/bias. Pass when the score is at or below the threshold.
+
+**Threshold**: <= 0.7.
 
 ---
 
