@@ -95,8 +95,8 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 
 ## 4. Latest Commit
 
-- Latest commit SHA: 4966c75
+- Latest commit SHA: a2adf13
 - Public repository URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio
-- GitHub Actions run URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46299638281
+- GitHub Actions run URL: https://github.com/yazanus94-dot/deepeval-llm-evaluation-portfolio/actions/runs/46308961473
 
 *Offline tests do not prove LLM quality. Live metric scores require `DEEPEVAL_RUN_LIVE=1` and a configured judge model.*
