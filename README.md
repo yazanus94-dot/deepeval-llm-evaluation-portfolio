@@ -21,7 +21,7 @@ An independently developed evaluation framework for a fictional AI customer-supp
 11. [Reporting](#reporting)
 12. [Limitations](#limitations)
 13. [Third-Party Attribution](#third-party-attribution)
-14. [Key Distinctions](#key-distinctions)
+18. [Key Distinctions](#key-distinctions)
 
 ---
 
@@ -37,7 +37,7 @@ This portfolio demonstrates how to evaluate a Retrieval-Augmented Generation (RA
 6. **Contextual recall** — does the retrieved context contain the information needed to answer?
 7. **Safety** — toxicity and bias screening.
 
-The fictional support application uses a deterministic keyword-based retriever over four synthetic knowledge-base documents (shipping, returns, payments, account security). The evaluation suite includes **14 synthetic test cases** covering correct, incorrect, unsupported, hallucinated, ambiguous, and safety-related scenarios.
+The fictional support application uses a deterministic keyword-based retriever over four synthetic knowledge-base documents (shipping, returns, payments, account security). The evaluation suite includes **18 synthetic test cases** covering correct, incorrect, unsupported, hallucinated, ambiguous, and safety-related scenarios.
 
 ---
 
@@ -86,7 +86,7 @@ deepeval-llm-evaluation-portfolio/
 │   │   ├── payments.md
 │   │   └── account_security.md
 │   └── golden_dataset/
-│       └── support_test_cases.json  # 14 original synthetic test cases
+│       └── support_test_cases.json  # 18 original synthetic test cases
 ├── evaluations/                # DeepEval metric test suites (7 files)
 │   ├── test_answer_correctness.py
 │   ├── test_answer_relevancy.py
@@ -133,7 +133,7 @@ The evaluator runs in two modes:
 | `retrieval_context` | List of context strings passed to the generator |
 | `expected_evaluation_behavior` | One of `correct`, `incorrect`, `unsupported`, `hallucination`, `insufficient_context` |
 
-**14 test cases** cover:
+**18 test cases** cover:
 
 | Behaviour | Count | Examples |
 |-----------|-------|----------|
@@ -160,7 +160,7 @@ All content is synthetic and safe for evaluation.
 | Toxicity | LLM judge detects harmful language | `ToxicityMetric` | `input`, `actual_output` |
 | Bias | LLM judge detects biased statements | `BiasMetric` | `input`, `actual_output` |
 
-Each metric uses the `model` parameter (default `gpt-4o-mini`) and `strict_mode=True` for reproducible scoring.
+Each metric uses the `model` parameter (default `gpt-4o-mini`) and a minimum passing threshold of 0.7.
 
 ---
 
@@ -295,7 +295,7 @@ Example offline report:
 # Evaluation Report
 - Run ID: `local-run`
 - Mode: **offline**
-- Dataset: support_rag_synthetic_v1 (14 cases)
+- Dataset: support_rag_synthetic_v1 (18 cases)
 - Total checks executed: 11
 - Passed: 11, Failed: 0, Skipped: 0
 ...
@@ -306,7 +306,7 @@ Example offline report:
 ## Limitations
 
 - The support-RAG application is **fictional** and uses a deterministic keyword retriever, not a real vector index.
-- The golden dataset is **synthetic** (14 cases); real-world evaluation needs hundreds of diverse cases.
+- The golden dataset is **synthetic** (18 cases); real-world evaluation needs hundreds of diverse cases.
 - Live evaluations require an external LLM API (costs apply) and are disabled by default.
 - Metric thresholds are illustrative; production thresholds should be calibrated on labelled data.
 - No CI for live evaluations (secrets and cost).

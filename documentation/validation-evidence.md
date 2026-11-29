@@ -41,7 +41,7 @@ Constructor arguments were verified against the installed DeepEval 4.3.6 API. Re
 
 ### 2.3 Test Case Validation
 
-`load_llm_test_cases()` (alias `load_test_cases`) loads all 14 dataset cases. Each `LLMTestCase` is constructed with `input`, `actual_output`, `expected_output`, `context`, `retrieval_context`, and metadata containing `case_id`.
+`load_llm_test_cases()` (alias `load_test_cases`) loads all 18 dataset cases. Each `LLMTestCase` is constructed with `input`, `actual_output`, `expected_output`, `context`, `retrieval_context`, and metadata containing `case_id`.
 
 - Cases loaded: 18
 - All case IDs unique: yes
@@ -87,7 +87,7 @@ Live LLM-as-a-judge evaluations are disabled by default (`DEEPEVAL_RUN_LIVE=0`).
 | Dependency installation | Verified (clean venv) |
 | Offline tests (11) | Verified |
 | Evaluation collection (98) | Verified |
-| Dataset integrity (14 cases) | Verified |
+| Dataset integrity (18 cases) | Verified |
 | Report generation | Verified |
 | Security scan | Verified |
 | Live LLM-as-a-judge evaluations | Not executed (no API credentials; skipped by design) |

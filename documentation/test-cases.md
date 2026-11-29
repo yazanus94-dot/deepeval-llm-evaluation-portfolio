@@ -2,7 +2,7 @@
 
 ## Overview
 
-The golden dataset contains 14 original synthetic test cases covering:
+The golden dataset contains 18 original synthetic test cases covering:
 
 | Category | Count |
 |----------|-------|

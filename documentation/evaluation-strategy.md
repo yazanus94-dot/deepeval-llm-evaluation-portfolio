@@ -163,7 +163,7 @@ Each test case contains:
 ## 8. Limitations and Assumptions
 
 - The retriever is **deterministic** (keyword overlap) and not a learned vector index.
-- The golden dataset is **synthetic** and limited to 14 test cases.
+- The golden dataset is **synthetic** and limited to 18 test cases.
 - Live evaluations require external LLM API access; costs are not covered.
 - Metric thresholds are **baseline** and may need calibration for production use.
 - No CI for live evaluations due to secret management and cost constraints.

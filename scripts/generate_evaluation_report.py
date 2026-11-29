@@ -82,7 +82,12 @@ def render_deepeval_markdown(results: dict) -> str:
 
 
 def render_markdown(results: dict) -> str:
-    # DeepEval native test-run JSON schema.
+    if not isinstance(results, dict):
+        raise ValueError("Unsupported results format: expected a JSON object.")
+    is_pytest = "tests" in results or "summary" in results
+    is_deepeval = "testCases" in results and "metricsScores" in results
+    if not (is_pytest or is_deepeval):
+        raise ValueError("Unsupported results schema: expected pytest-json-report or DeepEval test_run JSON.")
     if "testCases" in results and "metricsScores" in results:
         return render_deepeval_markdown(results)
     summary = _summary(results)

@@ -73,4 +73,4 @@ Outputs `reports/evaluation-report.md` with:
 - Offline suite is deterministic and does not evaluate LLM quality.
 - Live evaluation requires external API and incurs cost.
 - No CI for live evaluations due to secrets and cost.
-- Synthetic dataset size (14 cases) limits statistical confidence.
+- Synthetic dataset size (18 cases) limits statistical confidence.

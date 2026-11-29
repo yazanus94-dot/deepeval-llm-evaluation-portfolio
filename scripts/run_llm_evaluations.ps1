@@ -2,11 +2,15 @@ param(
     [string]$Python = "python",
     [string]$DeepEval = "deepeval",
     [string]$TestPath = "evaluations",
-    [string]$ResultsFolder = "tests/results",
+    [string]$ResultsRoot = "tests/results",
     [string]$ReportFile = "reports/evaluation-report.md"
 )
 
 $ErrorActionPreference = "Stop"
+
+$runId = (Get-Date).ToString("yyyyMMddHHmmss")
+$ResultsFolder = Join-Path $ResultsRoot "run-$runId"
+New-Item -ItemType Directory -Path $ResultsFolder -Force | Out-Null
 
 # Verify Python is installed.
 if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) {
