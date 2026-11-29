@@ -1,6 +1,7 @@
 name: Offline Support RAG Evaluation Tests
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - "tests/**"
