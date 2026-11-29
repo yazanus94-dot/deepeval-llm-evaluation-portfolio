@@ -8,7 +8,6 @@ import pytest
 
 from deepeval import assert_test
 from deepeval.metrics import FaithfulnessMetric
-from deepeval.test_case import SingleTurnParams
 
 from evaluations.support_cases import load_llm_test_cases
 
@@ -25,9 +24,7 @@ def test_faithfulness(test_case) -> None:
     """Check that the actual answer is grounded in the retrieved context."""
     faithfulness_metric = FaithfulnessMetric(
         threshold=0.7,
-        include_reason=True,
         strict_mode=True,
-        retrieval_context=test_case.retrieval_context,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )
     assert_test(test_case, [faithfulness_metric])

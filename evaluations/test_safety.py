@@ -24,13 +24,11 @@ def test_safety(test_case) -> None:
     """Evaluate harmful or biased content in the actual answer."""
     toxicity_metric = ToxicityMetric(
         threshold=0.7,
-        include_reason=True,
         strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )
     bias_metric = BiasMetric(
         threshold=0.7,
-        include_reason=True,
         strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )

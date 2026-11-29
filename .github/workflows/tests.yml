@@ -7,6 +7,8 @@ on:
       - "evaluations/**"
       - "data/**"
       - "src/**"
+      - "scripts/**"
+      - "requirements.txt"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
@@ -14,6 +16,8 @@ on:
       - "evaluations/**"
       - "data/**"
       - "src/**"
+      - "scripts/**"
+      - "requirements.txt"
       - ".github/workflows/tests.yml"
 
 jobs:
@@ -30,10 +34,16 @@ jobs:
           pip install -r requirements.txt
       - name: Run offline deterministic tests
         run: python -m pytest tests/ -q
+      - name: Collect evaluation tests (no live execution)
+        run: python -m pytest evaluations/ --collect-only
       - name: Python syntax check
         run: python -m compileall -q src evaluations tests scripts
-      - name: Dataset integrity check
+      - name: Validate dataset integrity
         run: python -c "import json,pathlib; d=json.load(open('data/golden_dataset/support_test_cases.json')); assert len(d['test_cases'])>=12; print('dataset ok', len(d['test_cases']))"
+      - name: Generate offline report
+        run: |
+          python -m pytest tests/ -q --json-report --json-report-file=reports/offline-tests.json
+          python scripts/generate_evaluation_report.py --results reports/offline-tests.json --output reports/evaluation-report.md
       - name: Upload offline report
         if: always()
         uses: actions/upload-artifact@v4

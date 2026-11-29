@@ -24,7 +24,6 @@ def test_answer_relevancy(test_case) -> None:
     """Judge whether the actual answer addresses the user's question."""
     answer_relevancy_metric = AnswerRelevancyMetric(
         threshold=0.7,
-        include_reason=True,
         strict_mode=True,
         model=os.environ.get("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini"),
     )

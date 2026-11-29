@@ -137,8 +137,8 @@ The evaluator runs in two modes:
 
 | Behaviour | Count | Examples |
 |-----------|-------|----------|
-| Correct | 2 | Unopened return policy, password reset |
-| Incorrect | 5 | Opened item refund, free shipping threshold, subscription refund |
+| Correct | 3 | Unopened return policy, password reset, and one additional correct case |
+| Incorrect | 8 | Opened item refund, free shipping threshold, subscription refund, and other incorrect cases |
 | Unsupported | 1 | Unknown question fallback |
 | Hallucination | 1 | Expedited international shipping invented |
 | Insufficient context | 1 | Lost shipment escalation |

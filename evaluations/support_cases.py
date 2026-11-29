@@ -19,7 +19,7 @@ def load_golden_dataset() -> dict:
         return json.load(handle)
 
 
-def load_test_cases() -> List[LLMTestCase]:
+def load_llm_test_cases() -> List[LLMTestCase]:
     """Convert the synthetic golden dataset entries into DeepEval LLM test cases."""
     dataset = load_golden_dataset()
     cases: List[LLMTestCase] = []
@@ -36,3 +36,7 @@ def load_test_cases() -> List[LLMTestCase]:
             )
         )
     return cases
+
+
+# Backwards-compatible alias used by earlier evaluation modules.
+load_test_cases = load_llm_test_cases
