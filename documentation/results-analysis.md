@@ -6,17 +6,17 @@
 
 | Check | Outcome | Duration |
 |-------|---------|----------|
-| Knowledge base files exist | ✅ | 0.002 s |
-| ≥18 golden test cases | ✅ | 0.001 s |
-| All required fields present | ✅ | 0.001 s |
-| Unique case IDs | ✅ | 0.001 s |
-| Known expected behaviours | ✅ | 0.001 s |
-| Non-empty answers/contexts | ✅ | 0.001 s |
-| Retriever loads documents | ✅ | 0.002 s |
-| Retriever ranks relevant doc first | ✅ | 0.002 s |
-| Chatbot returns fallback for empty context | ✅ | 0.001 s |
-| Chatbot returns answer when context exists | ✅ | 0.001 s |
-| Chatbot returns non-empty answer | ✅ | 0.001 s |
+| Knowledge base files exist | ✅ | — |
+| ≥18 golden test cases | ✅ | — |
+| All required fields present | ✅ | — |
+| Unique case IDs | ✅ | — |
+| Known expected behaviours | ✅ | — |
+| Non-empty answers/contexts | ✅ | — |
+| Retriever loads documents | ✅ | — |
+| Retriever ranks relevant doc first | ✅ | — |
+| Chatbot returns fallback for empty context | ✅ | — |
+| Chatbot returns answer when context exists | ✅ | — |
+| Chatbot returns non-empty answer | ✅ | — |
 | DeepEval fixture parsing | ✅ | — |
 | Offline pytest fixture parsing | ✅ | — |
 | Rejection of unsupported schemas | ✅ | — |
